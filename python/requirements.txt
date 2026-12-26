@@ -1,0 +1,5 @@
+SpeechRecognition
+pyttsx3==2.91
+wikipedia-api
+PyAudio
+opencv-python

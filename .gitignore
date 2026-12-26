@@ -1,0 +1,8 @@
+.env*
+groq_key.txt
+elevenlabs_key.txt
+__pycache__/
+venv/
+*.log
+user_data.json
+notes.txt
