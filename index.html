@@ -181,7 +181,7 @@ async function ask(q){
     speak(text || "Done.");
   } catch (e) {
     speak(e.code === "rate_limited" ? "Too many requests. Try again shortly." : "I couldn't reach my AI brain just now.");
-  } finally { busy = false; $("orb").classList.remove("busy"); }
+  } finally { setTimeout(() => busy = false, 5000); $("orb").classList.remove("busy"); }
 }
 $("form").onsubmit = e => { e.preventDefault(); handle($("box").value); $("box").value = ""; };
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
