@@ -16,7 +16,7 @@ Files starting with a dot are hidden. On a Mac press `Cmd + Shift + .` to see th
 3. Framework Preset: **Other**. Leave the build settings empty and Root Directory as is.
 4. Add environment variables:
    - `GROQ_API_KEY`: a **new** key from the Groq console
-   - `ACCESS_CODE`: a long passphrase you invent
+   - `USER_TOKENS`: one `name:token` per user, separated by commas. Tokens need 12+ characters (make one with `openssl rand -hex 16`)
    - `GROQ_MODEL` (optional): defaults to `openai/gpt-oss-20b`
 5. Click **Deploy** and open the link.
 
@@ -26,7 +26,7 @@ After changing a variable, redeploy from the **Deployments** tab.
 - `what is the time`
 - `add task test Ultron`
 - **Speak** (use Chrome and allow the microphone)
-- `give me three study tips` (asks for your access code once)
+- `give me three study tips` (after signing in with your token)
 
 ## Troubleshooting
 - "Server is not configured": add both variables, then redeploy.

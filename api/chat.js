@@ -1,10 +1,12 @@
 // Vercel function: keeps the Groq key on the server.
+const { configured, findUser } = require("./_auth");
+
 module.exports = async (req, res) => {
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
-  const { GROQ_API_KEY, ACCESS_CODE, GROQ_MODEL } = process.env;
-  if (!GROQ_API_KEY || !ACCESS_CODE) return res.status(500).json({ error: "Server is not configured" });
-  const { question, code, context } = req.body || {};
-  if (code !== ACCESS_CODE) return res.status(401).json({ error: "Wrong access code" });
+  const { GROQ_API_KEY, GROQ_MODEL } = process.env;
+  if (!GROQ_API_KEY || !configured()) return res.status(500).json({ error: "Server is not configured" });
+  const { question, token, context } = req.body || {};
+  if (!findUser(token)) return res.status(401).json({ error: "Wrong token" });
   if (typeof question !== "string" || !question.trim() || question.length > 2000)
     return res.status(400).json({ error: "Invalid question" });
   try {
